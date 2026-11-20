@@ -4,7 +4,7 @@
   else root.BonqHostParser = factory();
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
-  function stripTag(s) { return (s || '').replace(/^\[[^\]]*\]\s*/, '').trim(); }
+  function stripTag(s) { return (s || '').replace(/^\[[^\]]*\]\s*/, '').trim() || (s || '').trim(); }
   function cmp(a, b) {
     const x = Array.from(a), y = Array.from(b);
     for (let i = 0; i < Math.min(x.length, y.length); i++) {

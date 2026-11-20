@@ -62,8 +62,9 @@ def points_for_pos(pos):
 
 
 def strip_tag(name):
-    """'[CSC] Shadynook' -> 'Shadynook' (in-game clan tag prefix)."""
-    return re.sub(r"^\[[^\]]*\]\s*", "", name or "").strip()
+    """'[CSC] Shadynook' -> 'Shadynook' (in-game clan tag prefix).
+    A name that is only a tag (Bonq #3: '[' + 11 no-break spaces + ']') stays as is."""
+    return re.sub(r"^\[[^\]]*\]\s*", "", name or "").strip() or (name or "").strip()
 
 
 # ── Steam ID registry (shared across all comps) ───────────────────
